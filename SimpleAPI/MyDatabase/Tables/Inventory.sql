@@ -1,0 +1,7 @@
+﻿CREATE TABLE [dbo].[Inventory]
+(
+	[ProductID] VARCHAR(50) UNIQUE PRIMARY KEY NOT NULL,
+	[SKU] VARCHAR(50) UNIQUE NOT NULL,
+	[StockQuantity] INT NULL,
+	[Shipping] NVARCHAR(255) NULL
+)
