@@ -5,6 +5,19 @@ SimpleAPI is a .NET 7 Web API project designed to import and process product, in
 
 ---
 
+## Table of Contents
+
+- [Technologies Used](#technologies-used)  
+- [Project Structure](#project-structure)  
+- [Database Schema](#database-schema)  
+- [Stored Procedures](#stored-procedures)  
+- [CSV Import Process](#csv-import-process)  
+- [CSV Endpoints](#csv-endpoints)  
+- [API Endpoints](#api-endpoints)  
+- [Running the Project](#running-the-project)  
+- [Notes](#notes)
+- 
+---
 ## Technologies Used
 - **.NET 7 / C#**
 - **ASP.NET Core Web API**
@@ -147,7 +160,7 @@ PricesCsvModel / PricesCsvMap
 
 Batching & Parallelism: Handles large files efficiently (default batch: 200k records, parallel degree: 4)
 
-### CSV Endpoints:
+## CSV Endpoints
 ```
 POST /api/import/import → triggers download & import of Products, Inventory, and Prices from remote URLs
 ```
@@ -191,5 +204,5 @@ Access Swagger UI for API testing: https://localhost:{port}/swagger
 
 ---
 
-Created by
+## Author
 Mikołaj Żółciński
