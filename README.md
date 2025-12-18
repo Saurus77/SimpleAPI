@@ -17,7 +17,7 @@ SimpleAPI is a .NET 7 Web API project designed to import and process product, in
 ---
 
 ## Project Structure
-
+```
 SimpleAPI.sln
 │
 ├── MyApi
@@ -59,7 +59,7 @@ SimpleAPI.sln
 ├── Calculator.html
 ├── scripts.js
 └── styles.css
-
+```
 
 ---
 
