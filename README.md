@@ -83,9 +83,9 @@ CREATE TABLE [dbo].[Products]
     [IsVendor] BIT NULL,
     [DefaultImage] NVARCHAR(2048) NULL
 );
-
-Inventory Table
-
+```
+### Inventory Table
+```sql
 CREATE TABLE [dbo].[Inventory]
 (
     [ProductID] VARCHAR(50) UNIQUE PRIMARY KEY NOT NULL,
@@ -93,9 +93,9 @@ CREATE TABLE [dbo].[Inventory]
     [StockQuantity] INT NULL,
     [Shipping] NVARCHAR(255) NULL
 );
-
-Prices Table
-
+```
+### Prices Table
+```sql
 CREATE TABLE [dbo].[Prices]
 (
     [ProductID] VARCHAR(50) UNIQUE PRIMARY KEY NOT NULL,
@@ -103,29 +103,30 @@ CREATE TABLE [dbo].[Prices]
     [DiscountNetPrice] DECIMAL(10,2) NULL,
     [LogisticDiscountNetPrice] DECIMAL(10,2) NULL
 );
-
-Stored Procedures
-usp_UpsertProducts
+```
+---
+## Stored Procedures
+###usp_UpsertProducts
 
 Upserts product data based on ID.
-
+```sql
 -- If product exists, UPDATE; otherwise INSERT
-
-usp_UpsertInventory
+```
+### usp_UpsertInventory
 
 Upserts inventory data based on ProductID.
-
+```sql
 -- If inventory exists, UPDATE; otherwise INSERT
-
-usp_UpsertPrices
+```
+### usp_UpsertPrices
 
 Upserts price data based on ProductID.
-
+```sql
 -- If price record exists, UPDATE; otherwise INSERT
-
+```
     These stored procedures are used by WarehouseRepository for bulk CSV insert/update operations.
 
-CSV Import Process
+## CSV Import Process
 
     Services:
 
@@ -147,8 +148,8 @@ CSV Import Process
 
         POST /api/import/import → triggers download & import of Products, Inventory, and Prices from remote URLs
 
-API Endpoints
-ImportController
+## API Endpoints
+###ImportController
 
     POST /api/import/import → Imports CSV data
 
