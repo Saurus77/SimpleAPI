@@ -16,7 +16,7 @@ SimpleAPI is a .NET 7 Web API project designed to import and process product, in
 - [API Endpoints](#api-endpoints)  
 - [Running the Project](#running-the-project)  
 - [Notes](#notes)
-- 
+
 ---
 ## Technologies Used
 - **.NET 7 / C#**
