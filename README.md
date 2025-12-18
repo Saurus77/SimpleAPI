@@ -124,55 +124,62 @@ Upserts price data based on ProductID.
 ```sql
 -- If price record exists, UPDATE; otherwise INSERT
 ```
-    These stored procedures are used by WarehouseRepository for bulk CSV insert/update operations.
+These stored procedures are used by WarehouseRepository for bulk CSV insert/update operations.
+
+---
 
 ## CSV Import Process
 
-    Services:
+### Services:
+```
+CsvDataService → downloads CSVs, parses, filters, and calls repository methods
 
-        CsvDataService → downloads CSVs, parses, filters, and calls repository methods
+PrepCsvService → detects delimiter, maps CSV to models, supports batch parallel processing
+```
+### CSV Models:
+```
+ProductCsvModel / ProductCsvMap
 
-        PrepCsvService → detects delimiter, maps CSV to models, supports batch parallel processing
+InventoryCsvModel / InventoryCsvMap
 
-    CSV Models:
+PricesCsvModel / PricesCsvMap
+```
 
-        ProductCsvModel / ProductCsvMap
+Batching & Parallelism: Handles large files efficiently (default batch: 200k records, parallel degree: 4)
 
-        InventoryCsvModel / InventoryCsvMap
-
-        PricesCsvModel / PricesCsvMap
-
-    Batching & Parallelism: Handles large files efficiently (default batch: 200k records, parallel degree: 4)
-
-    CSV Endpoints:
-
-        POST /api/import/import → triggers download & import of Products, Inventory, and Prices from remote URLs
-
+### CSV Endpoints:
+```
+POST /api/import/import → triggers download & import of Products, Inventory, and Prices from remote URLs
+```
+---
 ## API Endpoints
 ###ImportController
-
+```
     POST /api/import/import → Imports CSV data
-
-SupplierController
-
+```
+### SupplierController
+```
     GET /api/supplier/{supplierName}/supplierInfo → Retrieves supplier information including categories, stock, and pricing
+```
+---
+## Running the Project
 
-Running the Project
+Update appsettings.json with your SQL Server connection string:
 
-    Update appsettings.json with your SQL Server connection string:
-
+```json
 "ConnectionStrings": {
     "DefaultConnection": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MyDatabase;Integrated Security=True;Connect Timeout=30;"
 }
-
-    Build and run the project:
-
+```
+### Build and run the project:
+```bash
 dotnet build
 dotnet run
+```
 
-    Access Swagger UI for API testing: https://localhost:{port}/swagger
-
-Notes
+Access Swagger UI for API testing: https://localhost:{port}/swagger
+---
+##Notes
 
     Supports bulk data import efficiently using Dapper + SQL Server stored procedures
 
