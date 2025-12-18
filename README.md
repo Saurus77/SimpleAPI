@@ -155,11 +155,11 @@ POST /api/import/import → triggers download & import of Products, Inventory, a
 ## API Endpoints
 ###ImportController
 ```
-    POST /api/import/import → Imports CSV data
+POST /api/import/import → Imports CSV data
 ```
 ### SupplierController
 ```
-    GET /api/supplier/{supplierName}/supplierInfo → Retrieves supplier information including categories, stock, and pricing
+GET /api/supplier/{supplierName}/supplierInfo → Retrieves supplier information including categories, stock, and pricing
 ```
 ---
 ## Running the Project
@@ -179,7 +179,7 @@ dotnet run
 
 Access Swagger UI for API testing: https://localhost:{port}/swagger
 ---
-##Notes
+## Notes
 
     Supports bulk data import efficiently using Dapper + SQL Server stored procedures
 
@@ -188,3 +188,8 @@ Access Swagger UI for API testing: https://localhost:{port}/swagger
     Filters products by IsWire and Shipping before insertion
 
     Parallel processing ensures large CSV files do not block the application
+
+---
+
+Created by
+Mikołaj Żółciński
