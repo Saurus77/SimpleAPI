@@ -114,7 +114,7 @@ CREATE TABLE [dbo].[Prices]
 ```
 ---
 ## Stored Procedures
-###usp_UpsertProducts
+### usp_UpsertProducts
 
 Upserts product data based on ID.
 ```sql
