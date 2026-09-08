@@ -67,11 +67,6 @@ SimpleAPI.sln
 │ ├── usp_UpsertProducts.sql
 │ ├── usp_UpsertInventory.sql
 │ └── usp_UpsertPrices.sql
-│
-└── MyWebsite
-├── Calculator.html
-├── scripts.js
-└── styles.css
 ```
 
 ---
